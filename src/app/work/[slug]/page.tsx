@@ -61,16 +61,24 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         title={w.title}
         sub={w.description}
         primary={{ label: "Start a project like this", href: "#contact" }}
+        visual={
+          cover ? (
+            // Cover in the hero, so the project is visible on the first screen
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] bg-white/10 shadow-2xl ring-1 ring-white/15">
+              <Image src={cover} alt={w.image?.alt ?? w.title} fill priority sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
+            </div>
+          ) : undefined
+        }
       />
 
       <article className="mx-auto max-w-7xl px-5 sm:px-6 section-y tone-light">
         {cover && (
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-brand-black md:aspect-[16/10]">
-            <Image src={cover} alt={w.image?.alt ?? w.title} fill priority sizes="(min-width: 1280px) 1216px, 100vw" className="object-contain" />
+          // Phones and tablets: the hero hides its visual, so the cover shows here instead.
+          <div className="relative mb-12 aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-brand-black lg:hidden">
+            <Image src={cover} alt={w.image?.alt ?? w.title} fill sizes="100vw" className="object-cover" />
           </div>
         )}
-
-        <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-12">
             {w.challenge && (
               <section aria-labelledby="cs-challenge">
