@@ -128,7 +128,7 @@ export function seedContent(): CmsContent {
     }),
     team: c.team.map((t) => ({ ...t })),
     testimonials: c.testimonials,
-    work: c.work.map(({ image, ...w }) => ({ ...w, imageSrc: image })),
+    work: c.work.map(({ image, ...w }) => ({ ...w, imageSrc: image, services: [], approach: [] })),
     faqs: { home: c.faqs, contact: c.faqs },
     about: {
       eyebrow: c.about.eyebrow,

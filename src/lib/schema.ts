@@ -198,3 +198,21 @@ export function faqPage(path: string, faqs: { q: string; a: string }[]) {
 export function teamPeople(members: PersonInput[]) {
   return members.filter((m) => m.image).map(person);
 }
+
+/** Case study page (/work/<slug>): an Article about the services it shows, published by the organisation. */
+export function caseStudy({ path, title, description, image, serviceSlugs }: { path: string; title: string; description: string; image?: string; serviceSlugs: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${abs(path)}#article`,
+    headline: title,
+    description,
+    url: abs(path),
+    inLanguage: "en-CA",
+    ...(image ? { image: abs(image) } : {}),
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@id": `${abs(path)}#webpage` },
+    ...(serviceSlugs.length ? { about: serviceSlugs.map((s) => ({ "@id": `${abs(`/services/${s}`)}#service` })) } : {}),
+  };
+}

@@ -42,7 +42,7 @@ const QUERY = `{
   "faqs": *[_type == "faq"] | order(order asc) { q, a, showOn, "services": services[]->slug.current },
   "team": *[_type == "teamMember" && show != false && isFounder != true] | order(order asc) { name, role, "slug": slug.current, tint, photo, bio },
   "testimonials": *[_type == "testimonial"] | order(order asc) { quote, name, business, service, rating, approved },
-  "work": *[_type == "workItem" && show != false] | order(order asc) { title, category, description, gradient, href, image, result },
+  "work": *[_type == "workItem" && show != false] | order(order asc) { title, category, description, gradient, href, image, result, "slug": slug.current, client, "services": services[]->slug.current, challenge, approach, outcome, tech, seoDescription },
   "redirects": *[_type == "redirect" && defined(from) && defined(to)] { from, to, permanent }
 }`;
 
@@ -274,7 +274,24 @@ function build(raw: Raw, seed: CmsContent): CmsContent {
     services,
     team: arr(raw.team).map(member),
     testimonials: arr(raw.testimonials).map((t: Raw) => ({ quote: t.quote ?? "", name: t.name ?? "", role: t.service ?? t.business ?? "", business: t.business ?? undefined, rating: t.rating ?? 5, approved: !!t.approved })),
-    work: arr(raw.work).map((w: Raw) => ({ category: w.category ?? "", title: w.title ?? "", description: w.description ?? "", gradient: w.gradient ?? "from-accent via-accent-bright to-accent-deep", href: w.href ?? "/services", image: w.image ?? undefined, result: w.result || undefined })),
+    work: arr(raw.work).map((w: Raw) => ({
+      category: w.category ?? "",
+      title: w.title ?? "",
+      description: w.description ?? "",
+      gradient: w.gradient ?? "from-accent via-accent-bright to-accent-deep",
+      // A case study links to its own page; other items keep their link.
+      href: w.slug ? `/work/${w.slug}` : (w.href ?? "/services"),
+      image: w.image ?? undefined,
+      result: w.result || undefined,
+      slug: w.slug || undefined,
+      client: w.client || undefined,
+      services: arr(w.services).filter(Boolean),
+      challenge: w.challenge || undefined,
+      approach: arr(w.approach).filter(Boolean),
+      outcome: w.outcome || undefined,
+      tech: w.tech || undefined,
+      seoDescription: w.seoDescription || undefined,
+    })),
     faqs: { home: faqFor((f) => arr(f.showOn).includes("home")), contact: faqFor((f) => arr(f.showOn).includes("contact")) },
     about,
     contact,

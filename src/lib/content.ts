@@ -50,7 +50,7 @@ export const site = {
 export const nav = {
   links: [
     { label: "Services", href: "/services", mega: true },
-    { label: "Work", href: "/#work" },
+    { label: "Work", href: "/work" },
     { label: "Process", href: "/#process" },
     { label: "About", href: "/about" },
     { label: "Insights", href: "/insights" },
@@ -61,7 +61,7 @@ export const nav = {
   footer: [
     { label: "About", href: "/about" },
     { label: "Insights", href: "/insights" },
-    { label: "Work", href: "/#work" },
+    { label: "Work", href: "/work" },
     { label: "Process", href: "/#process" },
     { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "/contact" },

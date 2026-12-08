@@ -1,12 +1,11 @@
 // Server Components: static sections with CSS scroll-reveal (no client JavaScript of their own).
 import Image from "next/image";
 import type { Home, TeamMember, Testimonial, WorkItem } from "@/cms/types";
-import { imageUrl } from "@/sanity/client";
 import { memberPhoto } from "@/lib/team";
 import InitialsTile from "./InitialsTile";
 import CarouselArrows from "./CarouselArrows";
 import { revealProps } from "@/lib/reveal";
-import WorkCard from "./WorkCard";
+import WorkGrid from "./WorkGrid";
 
 export { Heading } from "./Heading";
 import { Heading } from "./Heading";
@@ -53,11 +52,7 @@ export function Work({ head: workSection, items: work }: { head: Home["work"]; i
   return (
     <section id="work" className="mx-auto max-w-7xl px-5 sm:px-6 section-y tone-light">
       <Heading {...workSection} />
-      <div className="mt-[var(--head-gap)] grid gap-x-8 gap-y-14 md:grid-cols-2">
-        {work.map((w, i) => (
-          <WorkCard key={w.title} item={w} index={i} src={(w.image ? imageUrl(w.image, 1200, 900) : w.imageSrc) ?? undefined} />
-        ))}
-      </div>
+      <WorkGrid items={work} className="mt-[var(--head-gap)]" />
     </section>
   );
 }

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/insights/author/[
   const a = (await getAuthors()).find((x) => x.slug === slug);
   if (!a) return {};
   return pageMetadata({
-    title: `${a.name}${a.role ? `, ${a.role}` : ""} | Smart Solutions Insights`,
+    title: `${a.name}${a.role && a.name.length + a.role.length < 30 ? `, ${a.role}` : ""} | Smart Solutions Insights`,
     description: a.bio?.slice(0, 160) || `Articles by ${a.name} on marketing, websites, SEO and automation.`,
     path: `/insights/author/${a.slug}`,
   });

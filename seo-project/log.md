@@ -21,3 +21,6 @@ Format: `YYYY-MM-DD | step | what was done | files written`
 2026-11-24 | 10 technical audit | 18 pages crawled on vercel.app; 2 high (GoDaddy bot challenge, stale GoDaddy build), 3 medium, 3 low; PageSpeed quota used up | audit/issues.md
 2026-11-24 | 11 local/off-page | GBP fields, review process, citations (Clutch, DesignRush, Semrush, GoodFirms first), local links | strategy/local.md
 2026-11-24 | 12 roadmap and report | 30/60/90-day roadmap (23 actions), KPIs, baseline, client summary | strategy/roadmap.md, measurement/, report.md
+2026-12-08 | audit | Site checked against toolkit E-E-A-T, Next.js, AI-assistant and conversion checklists | audit/toolkit-gap.md
+2026-12-08 | audit | Owner keeps placeholder testimonials visible | audit/toolkit-gap.md
+2026-12-08 | build | /work hub + case study template, Related work on service pages, 3 dev case studies in Sanity, author title fix, category description; audit corrections | audit/issues.md, strategy/internal-links.md

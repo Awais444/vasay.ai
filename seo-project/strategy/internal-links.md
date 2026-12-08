@@ -5,7 +5,7 @@ Date: 2026-11-24. Crawl of vasay-ai.vercel.app (same build as vasay.ai should se
 ## Current graph
 
 - **Flat:** header, mega menu and footer link every page to the 15 main pages, so each main page has 17 linking pages. Good for crawling, but it says nothing about which pages matter most.
-- **The one article is weakly linked:** `/insights/what-is-ai-lead-follow-up` is linked from 4 pages (home "Latest article", `/insights`, its category, its author). **No service page links to it**, including `/services/ai-automation`, the page it supports.
+- **Correction 2026-12-08:** `/services/ai-automation` does link the article through its "Learn more about…" block (the first crawl missed nested link text).
 - **Anchors are generic or long:** article links use the whole card text as anchor; service links use "Learn more" / "Explore". Fine for cards, but there are no descriptive in-text anchors.
 - Category and author pages: 3 and 1 inlinks (expected).
 

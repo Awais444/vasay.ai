@@ -19,6 +19,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Every service in the CMS (new ones are added automatically); noindex ones are left out
     ...c.services.filter((s) => !s.seo.noindex).map((s) => ({ url: url(`/services/${s.slug}`), lastModified: s.updated || CONTENT_UPDATED, priority: 0.8 })),
     { url: url("/about"), lastModified: CONTENT_UPDATED, priority: 0.7 },
+    { url: url("/work"), lastModified: CONTENT_UPDATED, priority: 0.7 },
+    // Case studies (work items with a slug in the CMS)
+    ...c.work.filter((w) => w.slug).map((w) => ({ url: url(`/work/${w.slug}`), priority: 0.6 })),
     { url: url("/contact"), lastModified: CONTENT_UPDATED, priority: 0.7 },
     { url: url("/insights"), lastModified: latestPost ?? CONTENT_UPDATED, priority: 0.8 },
     { url: url("/privacy-policy"), lastModified: LEGAL_UPDATED, priority: 0.2 },

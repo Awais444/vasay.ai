@@ -26,7 +26,16 @@ export const resolve: PresentationPluginOptions["resolve"] = {
     navigation: defineLocations({ message: "Used on every page (navbar and footer)", tone: "positive", locations: [{ title: "Home", href: "/" }] }),
     teamMember: defineLocations({ locations: [{ title: "Home", href: "/#team" }, { title: "About", href: "/about#team" }] }),
     testimonial: defineLocations({ locations: [{ title: "Home", href: "/" }] }),
-    workItem: defineLocations({ locations: [{ title: "Home", href: "/#work" }] }),
+    workItem: defineLocations({
+      select: { title: "title", slug: "slug.current" },
+      resolve: (doc) => ({
+        locations: [
+          ...(doc?.slug ? [{ title: doc.title || "Case study", href: `/work/${doc.slug}` }] : []),
+          { title: "Work", href: "/work" },
+          { title: "Home", href: "/#work" },
+        ],
+      }),
+    }),
     faq: defineLocations({ locations: [{ title: "Home", href: "/#faq" }, { title: "Contact", href: "/contact" }] }),
   },
 };

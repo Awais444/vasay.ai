@@ -143,7 +143,26 @@ export type Service = {
 
 export type TeamMember = { name: string; role: string; slug: string; tint: string; photo?: SanityImage; photoSrc?: string; bio?: string; quote?: string; highlights?: string[]; email?: string; linkedin?: string; isFounder?: boolean };
 export type Testimonial = { quote: string; name: string; role: string; business?: string; rating?: number; approved: boolean };
-export type WorkItem = { category: string; title: string; description: string; gradient: string; href: string; image?: SanityImage; imageSrc?: string; result?: string };
+export type WorkItem = {
+  category: string;
+  title: string;
+  description: string;
+  gradient: string;
+  href: string;
+  image?: SanityImage;
+  imageSrc?: string;
+  result?: string;
+  /** Case study page at /work/<slug> (only when set). */
+  slug?: string;
+  client?: string;
+  /** Service slugs this item belongs to ("Related work" on those service pages). */
+  services: string[];
+  challenge?: string;
+  approach: string[];
+  outcome?: string;
+  tech?: string;
+  seoDescription?: string;
+};
 
 export type LegalDoc = { title: string; updated: string; intro: string; sections: { id: string; title: string; body: PortableTextBlock[] }[]; seo: Seo };
 
