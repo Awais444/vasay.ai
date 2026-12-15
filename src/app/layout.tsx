@@ -30,7 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
   // Only the production deployment is indexable (see src/lib/seo.ts).
   robots: isIndexable ? { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } : { index: false, follow: false },
   verification: {
-    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+    // Search Console HTML-tag verification for vasay.ai (public value; the env variable can override it).
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "6SMUU6pcCrbPEOk2f8PFGxU0mNgkocnHRNv8MvNNc5k",
     other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined,
   },
   openGraph: { siteName: SITE_NAME, locale: "en_CA", type: "website" },
