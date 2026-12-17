@@ -1,25 +1,38 @@
 # GoDaddy / Apache (static export). Keep in sync with redirects() in next.config.ts.
 Options -Indexes
 DirectoryIndex index.html
+# Each exported page has a folder of the same name (e.g. services/seo/). Without this,
+# Apache adds a slash (/services/seo -> /services/seo/), which fights the canonical URLs.
+DirectorySlash Off
 RewriteEngine On
+
+# Old-site URLs (301), first so every variant (http, www, trailing slash) lands in one hop
+RewriteRule ^our-services/?$ https://vasay.ai/services [R=301,L]
+RewriteRule ^lead-generation-ai-automation/?$ https://vasay.ai/services/ai-automation [R=301,L]
+RewriteRule ^home/?$ https://vasay.ai/ [R=301,L]
+RewriteRule ^home_page/?$ https://vasay.ai/ [R=301,L]
+RewriteRule ^contact-us/?$ https://vasay.ai/contact [R=301,L]
+RewriteRule ^services_page/?$ https://vasay.ai/services [R=301,L]
+RewriteRule ^seo-local-search/?$ https://vasay.ai/services/seo [R=301,L]
+RewriteRule ^custom-website-development/?$ https://vasay.ai/services/web-development [R=301,L]
+RewriteRule ^website-design-ui-ux/?$ https://vasay.ai/services/website-design [R=301,L]
+RewriteRule ^cybersecurity-data-protection/?$ https://vasay.ai/services/cybersecurity [R=301,L]
+RewriteRule ^social-media-content-creation/?$ https://vasay.ai/services/social-media [R=301,L]
+RewriteRule ^paid-ads-google-meta-tiktok/?$ https://vasay.ai/services/paid-ads [R=301,L]
+RewriteRule ^brand-identity-personal-brand/?$ https://vasay.ai/services/brand-identity [R=301,L]
+
+# No trailing slash (canonical URLs and the sitemap have none); also fixes http/www in the same hop
+RewriteRule ^(.+)/$ https://vasay.ai/$1 [L,R=301]
 
 # Canonical origin: https://vasay.ai (https, no www) in one 301 hop
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://vasay.ai%{REQUEST_URI} [L,R=301]
 
-# No trailing slash (except real directories)
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.+)/$ /$1 [L,R=301]
-
 # Sanity Studio is a single-page app at /studio
 RewriteCond %{REQUEST_URI} ^/studio(/|$)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^studio(?:/.*)?$ /studio/index.html [L]
-
-# Old-site URLs (301)
-RewriteRule ^our-services/?$ /services [R=301,L]
-RewriteRule ^lead-generation-ai-automation/?$ /services/ai-automation [R=301,L]
 
 # Serve exported pages without .html: /about -> /about.html
 # Each page also has a folder of the same name. Apache would 403 that folder.

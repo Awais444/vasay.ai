@@ -7,6 +7,17 @@ const canonicalHost = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://vasay
 const DEFAULT_REDIRECTS = [
   { from: "/our-services", to: "/services", permanent: true },
   { from: "/lead-generation-ai-automation", to: "/services/ai-automation", permanent: true },
+  { from: "/home", to: "/", permanent: true },
+  { from: "/home_page", to: "/", permanent: true },
+  { from: "/contact-us", to: "/contact", permanent: true },
+  { from: "/services_page", to: "/services", permanent: true },
+  { from: "/seo-local-search", to: "/services/seo", permanent: true },
+  { from: "/custom-website-development", to: "/services/web-development", permanent: true },
+  { from: "/website-design-ui-ux", to: "/services/website-design", permanent: true },
+  { from: "/cybersecurity-data-protection", to: "/services/cybersecurity", permanent: true },
+  { from: "/social-media-content-creation", to: "/services/social-media", permanent: true },
+  { from: "/paid-ads-google-meta-tiktok", to: "/services/paid-ads", permanent: true },
+  { from: "/brand-identity-personal-brand", to: "/services/brand-identity", permanent: true },
 ];
 
 /** Redirects edited in Sanity (Redirects collection), read at build time. Publishing one triggers a redeploy. */

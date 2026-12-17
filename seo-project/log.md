@@ -24,3 +24,5 @@ Format: `YYYY-MM-DD | step | what was done | files written`
 2026-12-08 | audit | Site checked against toolkit E-E-A-T, Next.js, AI-assistant and conversion checklists | audit/toolkit-gap.md
 2026-12-08 | audit | Owner keeps placeholder testimonials visible | audit/toolkit-gap.md
 2026-12-08 | build | /work hub + case study template, Related work on service pages, 3 dev case studies in Sanity, author title fix, category description; audit corrections | audit/issues.md, strategy/internal-links.md
+2026-12-17 | 13 measure | GSC read (3 months): 10 clicks, 525 impressions, avg position 53.5; 25 indexed / 25 not (12 x 404 old URLs, 12 x page with redirect, 1 crawled-not-indexed); sitemap OK (18) | -
+2026-12-17 | 10 technical fix | Live site 301'd /page to /page/ (Apache DirectorySlash) against canonicals and sitemap; .htaccess: DirectorySlash Off, slash rule fixed, 11 old-site URLs 301'd, all variants in one hop (technical/04); same redirects in next.config.ts. Not deployed yet; validate 404 and redirect reasons in GSC after deploy | public/.htaccess, next.config.ts
