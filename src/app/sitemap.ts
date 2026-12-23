@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/env";
 import { getContent } from "@/cms/content";
+import { PACKAGES_PATH, PACKAGES_UPDATED } from "@/lib/seoPackages";
 import { getAuthors, getCategories, getPosts } from "@/sanity/data";
 
 /** Date the static pages' content last changed. Update it when you edit copy in content.ts. */
@@ -18,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/services"), lastModified: CONTENT_UPDATED, priority: 0.9 },
     // Every service in the CMS (new ones are added automatically); noindex ones are left out
     ...c.services.filter((s) => !s.seo.noindex).map((s) => ({ url: url(`/services/${s.slug}`), lastModified: s.updated || CONTENT_UPDATED, priority: 0.8 })),
+    { url: url(PACKAGES_PATH), lastModified: PACKAGES_UPDATED, priority: 0.8 },
     { url: url("/about"), lastModified: CONTENT_UPDATED, priority: 0.7 },
     { url: url("/work"), lastModified: CONTENT_UPDATED, priority: 0.7 },
     // Case studies (work items with a slug in the CMS)

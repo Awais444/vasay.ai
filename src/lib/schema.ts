@@ -4,6 +4,7 @@
  */
 import type { Service, Settings } from "@/cms/types";
 import { siteUrl } from "./env";
+import { packages, PACKAGES_PATH } from "./seoPackages";
 
 export const ORG_ID = `${siteUrl}/#organization`;
 export const WEBSITE_ID = `${siteUrl}/#website`;
@@ -166,6 +167,36 @@ export function service(s: Service, description: string) {
     provider: { "@id": ORG_ID },
     areaServed,
     // TODO: add `offers` only if real published pricing exists.
+  };
+}
+
+/** Monthly SEO packages page: one Service with a real, published offer per package. */
+export function seoPackagesService(description: string) {
+  const url = abs(PACKAGES_PATH);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: "Monthly SEO packages",
+    serviceType: "Search engine optimization",
+    description,
+    url,
+    provider: { "@id": ORG_ID },
+    areaServed,
+    offers: packages.map((p) => ({
+      "@type": "Offer",
+      name: `${p.name} SEO package`,
+      description: p.highlights.join(". "),
+      url: `${url}#packages`,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: p.price,
+        priceCurrency: "CAD",
+        unitCode: "MON",
+        billingIncrement: 1,
+        valueAddedTaxIncluded: false,
+      },
+    })),
   };
 }
 

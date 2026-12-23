@@ -31,7 +31,7 @@ Open items for the reviewer, marked ⚠ in the text:
 
 **Short answer:** Most Toronto small businesses pay between a few hundred and a few thousand dollars a month for SEO. Clutch's 2026 pricing guide puts the average agency SEO project at about US$3,200 a month and US$100–149 an hour. Zyppy lists Toronto providers at US$1,000–5,000 a month. A single-location business in a quiet niche sits at the low end; a multi-location or competitive business (law, real estate, home services across the GTA) sits at the high end.
 
-We don't publish fixed prices because the right budget depends on your market and your site. A free audit gives you an exact quote.
+Our own [monthly SEO packages](/services/monthly-seo-packages) run from $950 to $3,500 a month in Canadian dollars, plus HST, with the work in each one listed.
 
 ### What changes the price
 

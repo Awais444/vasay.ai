@@ -12,6 +12,7 @@ import { WhyUs } from "@/components/StaticSections";
 import Contact from "@/components/Contact";
 import JsonLd from "@/components/JsonLd";
 import LatestInsights from "@/components/blog/LatestInsights";
+import { PackagesStrip } from "@/components/packages/PackageSections";
 import RelatedWork from "@/components/RelatedWork";
 
 /** One page per service in the CMS (a new service gets its page automatically). */
@@ -71,6 +72,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <ServiceGuide guide={s} title={s.title} />
       <Included items={s.included} title={s.title} />
       <Deliverables service={s} />
+      {s.slug === "seo" && <PackagesStrip />}
       <Timeline steps={s.process} />
       <RelatedWork items={c.work.filter((w) => w.services.includes(s.slug))} topic={s.title} />
       <WhyUs data={c.home.whyUs} />

@@ -89,7 +89,7 @@ export default function PageHero({
             }`}
           >
             {h1Lead && (
-              <span style={{ "--i": 1 } as CSSProperties} className="ph-fade mb-[var(--ph-gap)] flex font-sans text-sm font-semibold leading-normal tracking-normal">
+              <span style={{ "--i": 1 } as CSSProperties} className="ph-fade mb-[var(--ph-gap)] flex max-w-none! font-sans text-sm font-semibold leading-normal tracking-normal">
                 <span className={`inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 ring-1 ring-white/20 ${visual ? "" : "mx-auto"}`}>
                   {icon ? <ServiceIcon name={icon} size={16} className="text-brand-orange" /> : <Star size={11} className="text-brand-orange" />}
                   {h1Lead}

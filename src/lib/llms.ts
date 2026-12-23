@@ -2,6 +2,7 @@
 import type { CmsContent } from "@/cms/types";
 import { siteUrl } from "./env";
 import { plain } from "./schema";
+import { cad, packages, PACKAGES_PATH } from "./seoPackages";
 
 const AREA = "Vaughan, Concord, Toronto, Mississauga, Brampton, Markham, Richmond Hill and the Greater Toronto Area (GTA), Ontario, Canada";
 
@@ -31,6 +32,7 @@ ${c.services.map((s) => `- [${s.title}](${siteUrl}/services/${s.slug}): ${s.desc
 ## Pages
 - [Home](${siteUrl}): overview, process and FAQs
 - [All services](${siteUrl}/services)
+- [Monthly SEO packages](${siteUrl}${PACKAGES_PATH}): ${packages.map((p) => `${p.name} ${cad(p.price)}`).join(", ")} a month (CAD, plus HST)
 - [About](${siteUrl}/about)
 - [Contact](${siteUrl}/contact)
 - [Insights (blog)](${siteUrl}/insights)
